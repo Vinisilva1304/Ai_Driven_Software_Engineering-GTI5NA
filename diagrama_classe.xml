@@ -1,0 +1,55 @@
+<mxGraphModel dx="1242" dy="782" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageEnabled="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- Class: Medico -->
+    <mxCell id="2" value="&lt;u&gt;Medico&lt;/u&gt;&lt;hr/&gt;+ id: int &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br/&gt;+ nome: str&lt;br/&gt;+ sobrenome: str&lt;br/&gt;+ crm: str &amp;lt;&amp;lt;Unique&amp;gt;&amp;gt;&lt;br/&gt;+ especialidade: str&lt;br/&gt;+ telefone: str&lt;br/&gt;+ email: str &amp;lt;&amp;lt;Unique&amp;gt;&amp;gt;&lt;br/&gt;+ ativo: bool&lt;hr/&gt;+ get_agenda(): List&lt;Consulta&gt;&lt;br/&gt;+ update_info(new_data): None" style="verticalAlign=top;align=left;spacingLeft=4;shape=umlClass;fontStyle=0;" vertex="1" parent="1">
+      <mxGeometry x="100" y="150" width="200" height="200" as="geometry" />
+    </mxCell>
+
+    <!-- Class: Paciente -->
+    <mxCell id="3" value="&lt;u&gt;Paciente&lt;/u&gt;&lt;hr/&gt;+ id: int &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br/&gt;+ nome: str&lt;br/&gt;+ sobrenome: str&lt;br/&gt;+ data_nascimento: date&lt;br/&gt;+ cpf: str &amp;lt;&amp;lt;Unique&amp;gt;&amp;gt;&lt;br/&gt;+ telefone: str&lt;br/&gt;+ email: str &amp;lt;&amp;lt;Unique&amp;gt;&amp;gt;&lt;br/&gt;+ endereco: str&lt;hr/&gt;+ get_historico_consultas(): List&lt;Consulta&gt;&lt;br/&gt;+ update_info(new_data): None" style="verticalAlign=top;align=left;spacingLeft=4;shape=umlClass;fontStyle=0;" vertex="1" parent="1">
+      <mxGeometry x="500" y="150" width="200" height="200" as="geometry" />
+    </mxCell>
+
+    <!-- Class: Consulta -->
+    <mxCell id="4" value="&lt;u&gt;Consulta&lt;/u&gt;&lt;hr/&gt;+ id: int &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br/&gt;+ id_medico: int &amp;lt;&amp;lt;FK&amp;gt;&amp;gt;&lt;br/&gt;+ id_paciente: int &amp;lt;&amp;lt;FK&amp;gt;&amp;gt;&lt;br/&gt;+ data_hora: datetime&lt;br/&gt;+ motivo: str&lt;br/&gt;+ status: str &amp;lt;&amp;lt;Agendada|Cancelada|Realizada&amp;gt;&amp;gt;&lt;br/&gt;+ observacoes: str (optional)&lt;hr/&gt;+ cancelar(): None&lt;br/&gt;+ reagendar(new_data_hora): None&lt;br/&gt;+ confirmar(): None&lt;br/&gt;+ realizar(): None" style="verticalAlign=top;align=left;spacingLeft=4;shape=umlClass;fontStyle=0;" vertex="1" parent="1">
+      <mxGeometry x="300" y="450" width="220" height="230" as="geometry" />
+    </mxCell>
+
+    <!-- Relationship: Medico 1--N Consulta -->
+    <mxCell id="5" value="1" style="endArrow=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startArrow=ERoneToMany;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;segment=10;" edge="1" parent="1" source="2" target="4">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="200" y="350" as="sourcePoint" />
+        <mxPoint x="400" y="450" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="200" y="400" />
+          <mxPoint x="410" y="400" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="6" value="N" style="resizable=0;html=1;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="5">
+      <mxGeometry x="1" relative="1" as="geometry">
+        <mxPoint x="-11" y="27" as="offset" />
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Relationship: Paciente 1--N Consulta -->
+    <mxCell id="7" value="1" style="endArrow=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startArrow=ERoneToMany;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;segment=10;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="600" y="350" as="sourcePoint" />
+        <mxPoint x="410" y="450" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="600" y="400" />
+          <mxPoint x="410" y="400" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="8" value="N" style="resizable=0;html=1;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="7">
+      <mxGeometry x="1" relative="1" as="geometry">
+        <mxPoint x="-11" y="27" as="offset" />
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>
